@@ -27,5 +27,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rfidresearchgroup.com"
+        }
+      ],
+      "destination": "https://www.rfidresearchgroup.com/:path",
+      "permanent": true
+    }
   ]
 }

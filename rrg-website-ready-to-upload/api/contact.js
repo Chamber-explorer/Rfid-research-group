@@ -16,11 +16,12 @@
 const DEFAULT_TO = 'marketing@rfidresearchgroup.com';
 const MIN_FILL_MS = 3000;
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
-const LIMITS = { name: 100, email: 254, phone: 30, message: 5000 };
+const LIMITS = { name: 100, email: 254, message: 5000 };
+// The only subjects the form offers. Anything else is refused, so the subject line of the email cannot be chosen freely.
+const SUBJECTS = ['General Inquiry', 'Product Support', 'Business Partnership', 'Other'];
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE = /^\+?[\d\s().-]{6,24}$/;
 
 const hits = new Map();
 
@@ -79,12 +80,12 @@ async function handler(req, res) {
 
   const name = oneLine(body.name);
   const email = oneLine(body.email);
-  const phone = oneLine(body.phone);
+  const subject = oneLine(body.subject);
   const message = multiLine(body.message);
   if (
     !name || name.length > LIMITS.name ||
     !email || email.length > LIMITS.email || !EMAIL.test(email) ||
-    !phone || phone.length > LIMITS.phone || !PHONE.test(phone) ||
+    !SUBJECTS.includes(subject) ||
     !message || message.length > LIMITS.message
   ) {
     return reply(400, { ok: false, error: 'invalid' });
@@ -106,7 +107,7 @@ async function handler(req, res) {
     '',
     `Name:  ${name}`,
     `Email: ${email}`,
-    `Phone: ${phone}`,
+    `Subject: ${subject}`,
     '',
     'Message:',
     message,
@@ -120,7 +121,7 @@ async function handler(req, res) {
         from,
         to: [to],
         reply_to: email,
-        subject: `Website enquiry from ${name}`.slice(0, 150),
+        subject: `[${subject}] Website enquiry from ${name}`.slice(0, 150),
         text,
       }),
     });

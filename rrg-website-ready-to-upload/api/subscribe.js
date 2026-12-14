@@ -1,8 +1,13 @@
 /**
  * Newsletter sign-up (Vercel serverless function, POST /api/subscribe).
  *
- * Adds the visitor to the Resend contact list. Settings come from environment variables in Vercel, never from the page:
+ * Double opt-in: the address is stored in Resend as UNSUBSCRIBED (pending) and a confirmation email is sent. Only when the
+ * visitor clicks the link (api/confirm.js) does the contact become subscribed. Settings come from environment variables in Vercel, never from the page:
  *   RESEND_API_KEY      required. Same key as the contact form.
+ *   CONTACT_FROM        required. Sender of the confirmation email, a domain verified in Resend (same as the contact form).
+ *   NEWSLETTER_FROM     optional. A different sender for newsletter emails.
+ *   NEWSLETTER_SECRET   optional. Signs the links. Without it a value derived from RESEND_API_KEY is used.
+ *   NEWSLETTER_BASE_URL optional. Site address used in email links. Default: the host the visitor used.
  *   RESEND_SEGMENT_ID   optional. A Resend segment (list) to add the contact to. Without it the contact is added to
  *                       the account's contacts and can still be mailed with a Broadcast to everyone.
  *
@@ -11,6 +16,7 @@
  * contact unsubscribed and stops mailing them. Spam protection is the same as the contact form: same-site check,
  * hidden field, minimum fill time, format and length checks, and a per-address rate limit (in function memory).
  */
+const { makeToken, baseUrl } = require('./_lib.js');
 const MIN_FILL_MS = 3000;
 const MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -32,7 +38,7 @@ async function handler(req, res) {
   const reply = (status, body) => res.status(status).json(body);
 
   if (req.method === 'GET') {
-    return reply(200, { ok: true, deployed: true, configured: Boolean(process.env.RESEND_API_KEY), segment: Boolean(process.env.RESEND_SEGMENT_ID) });
+    return reply(200, { ok: true, deployed: true, configured: Boolean(process.env.RESEND_API_KEY && (process.env.NEWSLETTER_FROM || process.env.CONTACT_FROM)), segment: Boolean(process.env.RESEND_SEGMENT_ID) });
   }
   if (req.method !== 'POST') {
     if (res.setHeader) res.setHeader('Allow', 'GET, POST');
@@ -67,7 +73,10 @@ async function handler(req, res) {
   const key = process.env.RESEND_API_KEY;
   if (!key) { console.error('subscribe: RESEND_API_KEY is not set'); return reply(503, { ok: false, error: 'not-configured' }); }
 
-  const payload = { email, unsubscribed: false };
+  const from = process.env.NEWSLETTER_FROM || process.env.CONTACT_FROM;
+  if (!from) { console.error('subscribe: CONTACT_FROM is not set'); return reply(503, { ok: false, error: 'not-configured' }); }
+
+  const payload = { email, unsubscribed: true }; // pending until the visitor confirms
   if (process.env.RESEND_SEGMENT_ID) payload.segments = [{ id: process.env.RESEND_SEGMENT_ID.trim() }];
 
   try {
@@ -80,12 +89,40 @@ async function handler(req, res) {
       let detail = '';
       try { const a = await response.json(); detail = [a.name, a.message].filter(Boolean).join(': ').slice(0, 300); } catch { /* no body */ }
       // An address that is already on the list is not an error for the visitor, and we do not reveal who is subscribed.
-      if (response.status === 409 || /already exist/i.test(detail)) return reply(200, { ok: true });
+      if (!(response.status === 409 || /already exist/i.test(detail))) {
       console.error(`subscribe: Resend answered ${response.status}${detail ? ` (${detail})` : ''}`);
       return reply(502, { ok: false, error: 'send' });
+      }
     }
   } catch (error) {
     console.error(`subscribe: Resend not reachable (${String((error && error.message) || error).slice(0, 200)})`);
+    return reply(502, { ok: false, error: 'send' });
+  }
+
+  // Confirmation email. Sent also when the address already exists, so someone who unsubscribed earlier can sign up again,
+  // and the answer is the same either way (nobody can learn who is on the list).
+  const base = baseUrl(req);
+  const confirmUrl = `${base}/api/confirm?t=${makeToken('confirm', email, now)}`;
+  const unsubUrl = `${base}/api/unsubscribe?t=${makeToken('unsub', email, now)}`;
+  try {
+    const mail = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from, to: [email],
+        subject: 'Please confirm your RRG newsletter subscription',
+        text: ['Hello,', '', 'Someone, hopefully you, asked to receive the RFID Research Group newsletter at this address.', '', 'To confirm, open this link and press the button:', confirmUrl, '', 'The link works for 7 days. If you did not ask for this, ignore this email and you will not be subscribed.', '', `Unsubscribe at any time: ${unsubUrl}`, '', 'RFID Research Group (RRG)'].join('\n'),
+        headers: { 'List-Unsubscribe': `<${unsubUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+      }),
+    });
+    if (!mail.ok) {
+      let detail = '';
+      try { const a = await mail.json(); detail = [a.name, a.message].filter(Boolean).join(': ').slice(0, 300); } catch { /* none */ }
+      console.error(`subscribe: confirmation email answered ${mail.status}${detail ? ` (${detail})` : ''}`);
+      return reply(502, { ok: false, error: 'send' });
+    }
+  } catch (error) {
+    console.error(`subscribe: confirmation email not reachable (${String((error && error.message) || error).slice(0, 200)})`);
     return reply(502, { ok: false, error: 'send' });
   }
   return reply(200, { ok: true });

@@ -30,6 +30,36 @@
   ],
   "redirects": [
     {
+      "source": "/zh-terms-of-use/",
+      "destination": "/terms-of-use/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-terms-of-use",
+      "destination": "/terms-of-use/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-privacy-policy/",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-privacy-policy",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-contact/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/zh-contact",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
       "source": "/:path((?!api/).*)",
       "has": [
         {

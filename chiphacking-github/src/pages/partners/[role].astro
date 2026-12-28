@@ -1,0 +1,40 @@
+---
+import Section from '../../layouts/Section.astro';
+import {partners} from '../../lib/site';
+export function getStaticPaths(){return partners.map(p=>({params:{role:p.slug},props:{p}}))}
+const {p}=Astro.props;
+---
+<Section title={p.name} description={p.text} eyebrow="Partners">
+  <div class="pair">
+    <div class="prose"><h2>{p.intro}</h2>
+      <p>{p.email?'Prepare a short inquiry and open it in your email app. Review it before you send.':'Prepare and download a brief for your records. Email submissions are closed for now. Nothing is sent to ChipHacking.'}</p>
+      <a href="/partners/#privacy" class="link">Inquiry privacy →</a>
+    </div>
+    <form data-email={p.email} data-role={p.name} data-slug={p.slug} hidden>
+      {p.fields.map((field:string,i:number)=><label>{field}<input type="text" name={field} maxlength={i===2?200:100} pattern=".*\S.*" required/></label>)}
+      <button type="submit" class="btn">{p.email?'Open email draft':'Download brief'}</button>
+      <p role="status"></p>
+    </form>
+    <noscript>Enable JavaScript to prepare a local brief.</noscript>
+  </div>
+  <script>
+    const form=document.querySelector('form')!;
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const title='ChipHacking inquiry — '+form.dataset.role;
+      const content=Array.from(new FormData(form),([k,v])=>k+'\n'+String(v).trim()).join('\n\n');
+      if(form.dataset.email){
+        window.location.href='mailto:'+form.dataset.email+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(content);
+        form.querySelector('p')!.textContent='Send the message in your email app, or contact '+form.dataset.email+' directly.';
+      }else{
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(new Blob([title+'\n\n'+content],{type:'text/plain;charset=utf-8'}));
+        a.download='chiphacking-'+form.dataset.slug+'.txt';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+        form.querySelector('p')!.textContent='Brief prepared locally. Nothing was sent.';
+      }
+    });
+    form.hidden=false;
+  </script>
+</Section>

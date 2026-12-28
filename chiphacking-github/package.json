@@ -1,0 +1,27 @@
+{
+  "name": "chiphacking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "npm run check && npm run build && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "cheerio": "1.2.0",
+    "typescript": "5.9.3"
+  }
+}

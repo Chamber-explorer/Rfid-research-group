@@ -1,0 +1,9 @@
+---
+import Entry from '../../layouts/Entry.astro';
+import {entries} from '../../lib/site';
+export async function getStaticPaths(){
+  const all=await entries('guides');
+  return all.map((item,i)=>({params:{id:item.id},props:{item,next:all[i+1]?.data.category===item.data.category?all[i+1].id:undefined}}));
+}
+---
+<Entry {...Astro.props} back="Learn"/>

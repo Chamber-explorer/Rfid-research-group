@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+interface Props {title:string; description:string; eyebrow?:string}
+const {title, description, eyebrow}=Astro.props;
+---
+<Base {title} {description}>
+  <div class="wrap inner">
+    <div class="intro">
+      {eyebrow&&<a class="kicker" href="/partners/">← Partners</a>}
+      <h1>{title}</h1><p>{description}</p>
+    </div>
+    <slot/>
+  </div>
+</Base>

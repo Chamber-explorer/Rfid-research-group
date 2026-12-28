@@ -1,0 +1,20 @@
+---
+import Base from './Base.astro';
+import {render,type CollectionEntry} from 'astro:content';
+import Arrow from '../components/Arrow.astro';
+interface Props {item:CollectionEntry<'articles'|'guides'|'tools'>;next?:string;back:string}
+const {item,next,back}=Astro.props;
+const {Content}=await render(item);
+const d=item.data;
+const root='/'+back.toLowerCase()+'/';
+---
+<Base title={d.title} description={d.description} article={back==='Research'}>
+  <article class="wrap inner reading">
+    <a class="kicker" href={root}>← {back} / {d.category}</a>
+    <h1>{d.title}</h1><p class="lead">{d.description}</p>
+    {d.status==='draft'&&<div class="draft">Draft · Awaiting editorial review</div>}
+    <div class="prose"><Content/></div>
+    {back==='Tools'&&<p class="disclosure">Reference entry only. Inclusion implies no rating, endorsement or commercial relationship.</p>}
+    {next && <a href={root+next+'/'} class="link">Next lesson <Arrow/></a>}
+  </article>
+</Base>

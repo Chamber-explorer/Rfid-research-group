@@ -1,0 +1,23 @@
+---
+import Section from '../../layouts/Section.astro';
+import Features from '../../components/Features.astro';
+import {entries} from '../../lib/site';
+const items=await entries('articles');
+---
+<Section title="Research" description="Read field notes on chip design, connected devices and the instruments researchers use to study them.">
+  {items.length>0 ? <section><h2 class="sr">Research articles</h2>
+    <div class="filters" hidden><button aria-pressed="true">All</button>{Array.from(new Set(items.map(e=>e.data.category))).map(c=><button aria-pressed="false">{c}</button>)}</div>
+    <Features {items}/></section> : <p>Articles are under editorial review.</p>}
+  <section class="note" id="community"><h2>Community research</h2><p>Preparing a field note? Describe your question, the equipment you own or have permission to study, and the limits of your observations. Remove private identifiers. Community submissions are currently closed.</p></section>
+  <script>
+    const filters=document.querySelector<HTMLDivElement>('.filters');
+    if(filters){
+      filters.hidden=false;
+      const buttons=filters.querySelectorAll('button');
+      buttons.forEach(btn=>btn.addEventListener('click',()=>{
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+        document.querySelectorAll<HTMLElement>('.story').forEach(s=>s.hidden=btn!==buttons[0] && s.dataset.category!==btn.textContent);
+      }));
+    }
+  </script>
+</Section>

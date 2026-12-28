@@ -1,0 +1,11 @@
+---
+import Section from '../../layouts/Section.astro';
+import Arrow from '../../components/Arrow.astro';
+import {partners} from '../../lib/site';
+---
+<Section title="Partner with us" description="Choose the path that fits your business. Product introductions and distribution inquiries are handled separately.">
+  <div class="pair">{partners.map((p,i)=><a class="panel" href={'/partners/'+p.slug+'/'}>
+    <span class="meta">0{i+1} / {p.name}</span><h2>{p.intro}</h2><p>{p.text}</p><span class="link">Prepare inquiry <Arrow/></span>
+  </a>)}</div>
+  <section class="note" id="privacy"><h2>Inquiry privacy</h2><p>The inquiry builder runs in your browser. It does not submit or store the information on our server. A downloaded draft stays on your device. If email is enabled, you can review the message in your own email app before sending. Leave out confidential files and customer data.</p><p>ChipHacking is independent. An inquiry creates no obligation to review a product, purchase stock or grant distribution rights.</p></section>
+</Section>

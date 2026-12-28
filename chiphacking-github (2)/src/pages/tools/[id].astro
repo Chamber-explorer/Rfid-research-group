@@ -1,9 +1,0 @@
----
-import Entry from '../../layouts/Entry.astro';
-import {entries} from '../../lib/site';
-export async function getStaticPaths(){
-  const all=await entries('tools');
-  return all.map((item)=>({params:{id:item.id},props:{item}}));
-}
----
-<Entry {...Astro.props} back="Tools"/>

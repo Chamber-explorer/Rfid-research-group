@@ -2,11 +2,11 @@
 import Logo from '../components/Logo.astro';
 import {indexable,partners} from '../lib/site';
 import '../styles/site.css';
-interface Props {title:string; description:string; article?:boolean; missing?:boolean}
+interface Props {title:string; description:string; article?:boolean; missing?:boolean; social?:string}
 const {title,description,article=false,missing=false}=Astro.props;
 const path=Astro.url.pathname;
 const url=new URL(path,Astro.site);
-const image=new URL('/chip.webp', Astro.site);
+const image=new URL(Astro.props.social ?? '/chip.webp', Astro.site);
 const nav=['Research','Learn','Tools','Partners','About'];
 const schema=article ? {'@type':'Article',headline:title,description,image,url} : path==='/' ? {'@type':'Organization',name:'ChipHacking',url,logo:new URL('/favicon.svg',url)} : {'@type':'WebPage',name:title,description,url};
 ---

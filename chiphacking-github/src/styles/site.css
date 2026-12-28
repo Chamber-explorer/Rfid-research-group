@@ -147,3 +147,31 @@ form p:not(:empty){margin-top:16px}
 @media(max-width:360px){.sectionHead{align-items:start;flex-direction:column;gap:0}.btn{font-size:12px}.btn .arrow{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+.photo{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px}
+.cover .photo{border-radius:0}
+.reading .photo{margin-top:32px}
+.illustrated{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.panel{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.panel .cover{border-radius:0}
+.panel:hover .photo{transform:scale(1.035)}
+.panel-copy{padding:clamp(24px,2.6vw,38px);flex:1;display:flex;flex-direction:column;align-items:start}
+.panel-copy h2{margin:18px 0 12px}
+.panel-copy p{padding-bottom:18px;flex:1}
+.panel-copy .link{margin:0}
+.direct{margin-top:30px;font-size:17px}
+.mail,.direct a{color:var(--accent);overflow-wrap:anywhere}
+.mail:hover,.direct a:hover{text-decoration:underline}
+.inquiry{gap:clamp(20px,5vw,76px);align-items:start}
+.inquiry>*{min-width:0}
+.inquiry .prose .photo{margin-bottom:30px}
+.inquiry .prose h2{margin-top:0}
+.inquiry .prose p{margin-bottom:4px}
+.inquiry form{padding:clamp(22px,2.6vw,38px)}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contacts label{min-width:0}
+textarea{width:100%;display:block;margin:7px 0 20px;border:1px solid #42504b;border-radius:6px;background:var(--bg);font:inherit;padding:12px;resize:vertical}
+.manual{margin-top:16px}
+.manual textarea{margin-bottom:0}
+.hint{font-size:14px}
+@media(max-width:960px){.contacts{grid-template-columns:1fr;gap:0}.inquiry .prose p{font-size:16px}}
+@media(max-width:760px){.illustrated{grid-template-columns:1fr;gap:24px}.inner h1{font-size:clamp(30px,7.8vw,43px);overflow-wrap:anywhere}.inquiry .prose .photo{margin-bottom:20px}.direct{font-size:16px}.inquiry form{padding:20px}input,textarea{font-size:16px}}

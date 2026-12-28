@@ -1,4 +1,5 @@
 ---
+import Photo from './Photo.astro';
 import {type CollectionEntry} from 'astro:content';
 import Arrow from './Arrow.astro';
 interface Props {items:CollectionEntry<'articles'>[]}
@@ -6,7 +7,7 @@ const {items}=Astro.props;
 ---
 <div class="grid">{items.map(({id,data:d})=>
   <a class="story" href={'/research/'+id+'/'} data-category={d.category}>
-    <div class="cover"><img width="640" height="350" src={'/art/'+d.art+'.svg'} alt="" loading="lazy"/></div>
+    <div class="cover"><Photo name={d.art} sizes="(max-width: 760px) 89vw, (max-width: 960px) 44vw, (max-width: 1500px) 28vw, 420px"/></div>
     <div class="meta">{d.category}{d.status==='draft' && <span>Draft</span>}</div>
     <div class="row"><h3>{d.title}</h3><Arrow/></div>
     <p>{d.description}</p>

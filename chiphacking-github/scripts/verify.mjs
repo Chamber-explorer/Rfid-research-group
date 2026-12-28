@@ -1,5 +1,5 @@
 import {readdirSync,readFileSync,existsSync,statSync} from 'node:fs';
-import {join,dirname,resolve} from 'node:path';
+import {join,resolve} from 'node:path';
 import {load} from 'cheerio';
 const root=resolve('dist');
 function files(dir){return readdirSync(dir).flatMap(n=>{let p=join(dir,n);return statSync(p).isDirectory()?files(p):[p]})}
@@ -15,3 +15,8 @@ for(const f of files(root).filter(f=>f.endsWith('.html'))){
  });
 }
 console.log(count+' HTML pages checked');if(errors.length){console.error(errors);process.exit(1)}
+for (const role of ['manufacturers','distributors']){
+ const $=load(readFileSync(join(root,'partners',role,'index.html'),'utf8'));
+ const target=$('form[data-link]').attr('data-link');
+ if(!target || !target.startsWith('mailto:michelle@rfidresearchgroup.com?subject=') || target!==$('a.mail').attr('href'))throw Error('Check partnership links for '+role);
+}

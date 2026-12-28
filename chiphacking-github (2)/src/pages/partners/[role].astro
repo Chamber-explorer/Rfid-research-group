@@ -1,0 +1,64 @@
+---
+import Section from '../../layouts/Section.astro';
+import Photo from '../../components/Photo.astro';
+import {contactEmail, inquiryLink, partners} from '../../lib/site';
+export function getStaticPaths(){
+  return partners.map(p=>({params:{role:p.slug},props:{p}}))
+}
+const {p}=Astro.props;
+---
+<Section title={p.name} description={p.text} eyebrow="Partners" social={'/photos/'+p.slug+'.webp'}>
+  <div class="pair inquiry">
+    <div class="prose">
+      <Photo name={p.slug} sizes="(max-width: 760px) 89vw, (max-width: 1500px) 43vw, 640px" eager/>
+      <h2>{p.intro}</h2>
+      <p>Use the form to prepare an email or contact Michelle directly at <a class="mail" href={inquiryLink(p.subject)}>{contactEmail}</a>.</p>
+      <a href="/partners/#privacy" class="link">Inquiry privacy →</a>
+    </div>
+    <form data-link={inquiryLink(p.subject)} hidden>
+      <div class="contacts">
+        <label>Name<input autocomplete="name" name="Name" maxlength="60" pattern=".*\S.*" required/></label>
+        <label>Company<input autocomplete="organization" name="Company" maxlength="75" pattern=".*\S.*" required/></label>
+      </div>
+      <label>Work email<input autocomplete="email" name="Email" type="email" maxlength="120" required/></label>
+      {p.fields.map((field:string,i:number)=><label>{field}<input name={field.replace(' (optional)','')} type={i===2&&p.slug==='manufacturers'?'url':'text'} maxlength={i===2?175:100} pattern=".*\S.*" required={i!==2}/></label>)}
+      <label>Message (optional)<textarea rows="3" name="Message" maxlength="350"></textarea></label>
+      <button type="submit" class="btn">Open email draft</button>
+      <p class="hint" role="status">Review the draft and press Send in your email app.</p>
+      <div class="manual" hidden>
+        <label>Inquiry details<textarea readonly rows="6"></textarea></label>
+        <button type="button" class="link">Copy details</button>
+      </div>
+    </form>
+  </div>
+  <script>
+    const form=document.querySelector<HTMLFormElement>('form[data-link]')!;
+    const hint=form.querySelector<HTMLElement>('.hint')!;
+    const manual=form.querySelector<HTMLElement>('.manual')!;
+    const details=manual.querySelector('textarea')!;
+    function update(){
+      details.value=Array.from(new FormData(form),([k,v])=>{
+        const value=String(v).trim();
+        return value ? k+': '+value : '';
+      }).filter(Boolean).join('\r\n');
+    }
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      update();
+      manual.hidden=false;
+      const url=form.dataset.link+'&body='+encodeURIComponent(details.value);
+      if(url.length>1900){
+        hint.textContent='This message is long. Copy the details below into an email to Michelle.';
+        return;
+      }
+      hint.textContent='Press Send in your email app. If it didn’t open, copy the details below and email Michelle directly.';
+      window.location.href=url;
+    });
+    form.addEventListener('input',()=>{if(!manual.hidden)update()});
+    manual.querySelector('button')!.addEventListener('click', async ()=>{
+      try {await navigator.clipboard.writeText(details.value);hint.textContent='Details copied. Paste them into your email to Michelle.'}
+      catch {details.select();hint.textContent='Select Copy on your device, then paste the details into your email.'}
+    });
+    form.hidden=false;
+  </script>
+</Section>

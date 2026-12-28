@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+interface Props {title:string; description:string; eyebrow?:string; photo?:string; social?:string}
+const {title, description, eyebrow, photo, social}=Astro.props;
+---
+<Base {title} {description} social={photo?'/photos/'+photo+'.webp':social}>
+  <div class="wrap inner">
+    <div class:list={['intro',photo&&'illustrated']}>
+      <div>
+        {eyebrow&&<a class="kicker" href="/partners/">← Partners</a>}
+        <h1>{title}</h1><p>{description}</p>
+      </div>
+      {photo&&<Photo name={photo} sizes="(max-width: 760px) 89vw, (max-width: 1500px) 38vw, 570px" eager/>}
+    </div>
+    <slot/>
+  </div>
+</Base>

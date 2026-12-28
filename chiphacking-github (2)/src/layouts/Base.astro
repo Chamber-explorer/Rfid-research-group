@@ -1,0 +1,68 @@
+---
+import Logo from '../components/Logo.astro';
+import {indexable,partners} from '../lib/site';
+import '../styles/site.css';
+interface Props {title:string; description:string; article?:boolean; missing?:boolean; social?:string}
+const {title,description,article=false,missing=false}=Astro.props;
+const path=Astro.url.pathname;
+const url=new URL(path,Astro.site);
+const image=new URL(Astro.props.social ?? '/chip.webp', Astro.site);
+const nav=['Research','Learn','Tools','Partners','About'];
+const schema=article ? {'@type':'Article',headline:title,description,image,url} : path==='/' ? {'@type':'Organization',name:'ChipHacking',url,logo:new URL('/favicon.svg',url)} : {'@type':'WebPage',name:title,description,url};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title} | ChipHacking</title>
+  <meta name="description" content={description}/>
+  {(!indexable || missing) && <meta name="robots" content="noindex,nofollow"/>}
+  {!missing && <link rel="canonical" href={url}/>}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <meta name="theme-color" content="#060909"/>
+  <meta property="og:title" content={title}/><meta property="og:type" content={article?'article':'website'}/>
+  <meta property="og:description" content={description}/><meta property="og:url" content={url}/>
+  <meta property="og:image" content={image}/><meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}/>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <Logo/>
+    <button class="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7h20M2 16h20"/></svg></button>
+    <nav id="navigation" aria-label="Main">
+      {nav.map(label=>{
+        const href='/'+label.toLowerCase()+'/';
+        return label==='Partners' ?
+          <details class="dropdown"><summary class:list={[path.startsWith(href)&&'active']}>Partners</summary><div>
+            <a href={href}>Overview</a>{partners.map(p=><a href={href+p.slug+'/'}>{p.name}</a>)}
+          </div></details>
+          : <a href={href} class:list={[path.startsWith(href)&&'active']} aria-current={href===path?'page':undefined}>{label}</a>
+      })}
+    </nav>
+  </div></header>
+  <main id="main"><slot/></main>
+  <footer><div class="wrap foot"><Logo/><small>© {new Date().getUTCFullYear()} ChipHacking</small><a href="/partners/#privacy">Inquiry privacy</a><a href="#main">Back to top ↑</a></div></footer>
+  <script>
+    const bar=document.querySelector('header')!;
+    const menu=document.querySelector<HTMLButtonElement>('.toggle')!;
+    const partners=document.querySelector<HTMLDetailsElement>('.dropdown')!;
+    menu.style.display='';
+    bar.classList.add('ready');
+    const close=()=>{menu.setAttribute('aria-expanded','false'); partners.open=false};
+    menu.addEventListener('click',()=>menu.getAttribute('aria-expanded')==='true'?close():menu.setAttribute('aria-expanded','true'));
+    document.addEventListener('click',e=>{
+      const el=e.target as Element;
+      if(!partners.contains(el)) partners.open=false;
+      if(!bar.contains(el)||el.closest('a'))close();
+    });
+    bar.addEventListener('focusout',e=>{if(!bar.contains(e.relatedTarget as Node))close()});
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      if(partners.open){partners.open=false;partners.querySelector('summary')!.focus()}
+      else if(menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}
+    });
+    matchMedia('(max-width:760px)').addEventListener('change',close);
+  </script>
+</body>
+</html>

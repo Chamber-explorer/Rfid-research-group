@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pandoradock.com/sitemap.xml

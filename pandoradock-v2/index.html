@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PandoraDock | A mobile hardware toolkit by RRG</title>
+<meta name="description" content="Explore PandoraDock, a multifunction hardware add-on for smartphones from RFID Research Group. View the concept and ask about availability or distribution.">
+<meta name="theme-color" content="#040915">
+<link rel="canonical" href="https://pandoradock.com/">
+<meta property="og:title" content="PandoraDock | A mobile hardware toolkit by RRG">
+<meta property="og:description" content="Explore the PandoraDock phone accessory concept from RFID Research Group.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pandoradock.com/">
+<meta property="og:image" content="https://pandoradock.com/assets/pandoradock-concept.webp">
+<meta property="og:image:alt" content="PandoraDock concept connected to a phone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8q2 0 2 2"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap bar">
+ <a href="#top" class="brand" aria-label="PandoraDock home"><img src="assets/mark.svg" alt="" width="34" height="34">PandoraDock</a>
+ <button id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+ <nav id="nav" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#design">Design</a><a href="#faq">FAQ</a></nav>
+ <a class="contact" href="#purchase"><span>Contact<span> RRG</span></span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ </div>
+</header>
+<main id="main">
+ <section class="hero" id="overview" aria-labelledby="main-title">
+ <div class="wrap stage">
+ <div class="lead">
+ <p class="tag">PandoraHack series</p>
+ <h1 id="main-title">Your phone.<br><span>More tools.</span></h1>
+ <p class="summary">PandoraDock brings physical controls to your phone in a compact toolkit designed for hardware research.</p>
+ <a class="primary" href="#design">Explore the design <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ </div>
+ <div class="gallery" data-view="0" role="region" aria-label="Product concept gallery" tabindex="0">
+ <div class="frame"><img src="assets/pandoradock-concept.webp" width="1536" height="1024" fetchpriority="high" alt="Graphite PandoraDock concept with a dial and a short cable connected to a smartphone"></div>
+ </div>
+ <div class="gallery-bar">
+ <div class="buttons">
+ <button type="button" class="round prev" aria-label="Previous product view"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+ <button type="button" class="round next" aria-label="Next product view"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+ </div>
+ <div class="meter" aria-hidden="true"><span>01</span><i></i>03</div>
+ <span id="caption" aria-live="polite" aria-atomic="true">Connected view</span>
+ <span class="concept">Concept render</span>
+ </div>
+ </div>
+ </section>
+ <section id="design" class="design">
+ <div class="wrap split">
+ <div class="design-title"><p class="tag">Design</p><h2>Inside PandoraDock.</h2>
+ <p class="body">Your phone provides the screen. The dock puts the controls and electronics in a pocket-sized accessory.</p></div>
+ <figure class="assembly" data-part="0">
+ <img src="assets/assembly.webp" loading="lazy" decoding="async" width="1200" height="1200" alt="Concept exploded view showing the top panel, circuit board and lower housing">
+ <div class="pins" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+ <figcaption>Concept illustration. Final hardware may differ.</figcaption>
+ </figure>
+ <div class="layers" role="group" aria-label="Explore the illustrated parts">
+ <button type="button" aria-pressed="true"><span>01</span>Control panel<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+ <p>The proposed dial gives you a control you can find by touch while you watch the phone screen.</p>
+ <button type="button" aria-pressed="false"><span>02</span>Circuit board<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+ <p>The board houses the extra electronics that make the dock a hardware extension for your phone.</p>
+ <button type="button" aria-pressed="false"><span>03</span>Enclosure<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+ <p>The rounded shell surrounds the board. A textured side panel gives your fingers a place to grip.</p>
+ </div>
+ </div>
+ </section>
+ <section id="faq" class="faq">
+ <div class="wrap grid">
+ <div><p class="tag">FAQ</p><h2>Before you buy.</h2></div>
+ <div class="questions">
+ <details open><summary>What can I do with PandoraDock?</summary><p>RRG is designing PandoraDock to bring several hardware research tools to a smartphone. The exact functions and supported protocols are still being decided.</p></details>
+ <details><summary>Will it work with my phone?</summary><p>RRG hasn’t confirmed supported phones, operating systems or connectors yet. The phone and cable in the render illustrate one possible setup.</p></details>
+ <details><summary>How much will it cost, and when can I order?</summary><p>Pricing and release dates are unconfirmed. You can <a href="#purchase">ask RRG about availability</a> in your region. This site takes enquiries only.</p></details>
+ </div>
+ </div>
+ </section>
+ <section id="purchase" class="reach">
+ <div class="wrap grid">
+ <div><p class="tag">Contact RRG</p><h2>Interested in <br>PandoraDock?</h2></div>
+ <div class="mail">
+ <div class="topics" role="group" aria-label="Enquiry type"><button type="button" aria-pressed="true">Purchasing</button><button type="button" aria-pressed="false">Distribution</button></div>
+ <p class="body" id="hint" aria-live="polite">Ask about availability or volume pricing. Include your country and the number of units you need.</p>
+ <a class="primary" id="email" href="mailto:michelle@rfidresearchgroup.com?subject=PandoraDock%20purchase%20enquiry">Email RRG <svg aria-hidden="true"><use href="#external"/></svg></a>
+ <div class="address"><span>michelle@rfidresearchgroup.com</span><button type="button" class="copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+ <div id="message" role="status"></div>
+ </div>
+ </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#top"><img width="28" height="28" src="assets/mark.svg" alt="">PandoraDock</a><a href="https://www.rfidresearchgroup.com/" rel="noopener noreferrer" target="_blank">RFID Research Group <svg aria-hidden="true"><use href="#external"/></svg></a><a href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
+</body></html>

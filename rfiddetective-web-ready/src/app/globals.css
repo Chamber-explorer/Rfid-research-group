@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   RFID Detective design system — "instrument readout".
+
+   Deliberately NOT a rounded-pill / soft-shadow SaaS-card template (that
+   was the old draft, and it read as a reskin of the Pandorahack site —
+   same rounded cards and glow, different paint). This system trades
+   rounded corners and glows for a technical-instrument grammar: sharp
+   edges, hairline rules, corner brackets, tick-mark rulers, and mono
+   index numbers — closer to a measurement tool's spec sheet than a
+   generic product landing page. Still off-white + graphite + cobalt +
+   a single signal-orange accent, per the brief. Still NOT a black/green
+   hacker aesthetic.
+--------------------------------------------------------------------- */
+
+:root {
+  --background: #f3f0e8;
+  --surface: #faf8f3;
+  --surface-raised: #faf8f3;
+  --foreground: #1b1d21;
+  --muted: #65676f;
+  --border: #d8d3c4;
+  --border-strong: #1b1d21;
+
+  --accent-cobalt: #1f4ed8;
+  --accent-cobalt-dark: #15348f;
+  --accent-orange: #c85a1f;
+
+  --ink-inverse: #f3f0e8;
+  --radius-lg: 0;
+  --radius-md: 0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent-cobalt: var(--accent-cobalt);
+  --color-accent-cobalt-dark: var(--accent-cobalt-dark);
+  --color-accent-orange: var(--accent-orange);
+  --color-ink-inverse: var(--ink-inverse);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Faint graphite grid backdrop — used behind the hero only, at low
+   opacity, as a drafting-table texture rather than a hacker "matrix". */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Thin tick-mark ruler strip, like the edge of a caliper or spec sheet.
+   Used as a 1-line accent above section headers instead of rounded
+   pill badges. */
+.tick-ruler {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border-strong) 0,
+    var(--border-strong) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+  background-size: 100% 7px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+.tick-ruler-light {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border) 0,
+    var(--border) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+  background-size: 100% 6px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+/* Corner brackets, like a camera focus frame or a calibration mark —
+   the signature "instrument" motif, used on device/diagram frames
+   instead of a soft rounded card with a drop shadow. */
+.corner-frame {
+  position: relative;
+}
+.corner-frame::before,
+.corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--accent-orange);
+  border-style: solid;
+  border-width: 0;
+}
+.corner-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.corner-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Diagonal lower edge for the hero band, so sections meet at an angled
+   seam rather than a flat rule — breaks up the stacked-card rhythm. */
+.diagonal-cut-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%);
+}
+
+/* Diagonal chevron/rib texture — confirmed from the real enclosure
+   mold's back-shell grip pattern. Used sparingly as a hint of the real
+   texture on concept renders, never as a claim of final finish/color. */
+.rib-texture {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, white 14%, transparent) 0,
+    color-mix(in srgb, white 14%, transparent) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.4deg); }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+.animate-sweep {
+  animation: sweep 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-sweep {
+    animation: none;
+  }
+}

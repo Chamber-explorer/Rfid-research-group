@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   PandoraHack design system — "Aurora Obsidian"
+   A premium, futuristic identity deliberately away from the black/green
+   hacker cliché: graphite + warm ivory surfaces, violet→cyan aurora
+   accent, and a champagne highlight reserved for commerce actions.
+--------------------------------------------------------------------- */
+
+:root {
+  --background: #f6f4ef;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --foreground: #121319;
+  --muted: #5b5d6b;
+  --border: #e4e1d8;
+
+  --accent-violet: #6c4cf5;
+  --accent-cyan: #27d9d1;
+  --accent-gold: #c79a4b;
+
+  --ink-inverse: #f6f4ef;
+  --radius-lg: 1.25rem;
+  --radius-md: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0b10;
+    --surface: #12131b;
+    --surface-raised: #181a24;
+    --foreground: #f3f2ee;
+    --muted: #9a9cae;
+    --border: #262836;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-gold: var(--accent-gold);
+  --color-ink-inverse: var(--ink-inverse);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Fine aurora-tinted grid, used as a subtle backdrop instead of the
+   traditional green "matrix" texture. */
+.bg-aurora-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-aurora-glow {
+  background:
+    radial-gradient(60% 50% at 15% 0%, color-mix(in srgb, var(--accent-violet) 22%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 100% 10%, color-mix(in srgb, var(--accent-cyan) 18%, transparent), transparent 70%);
+}
+
+.text-gradient-aurora {
+  background-image: linear-gradient(100deg, var(--accent-violet), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+}

@@ -1,30 +1,8 @@
-import type { Metadata } from "next";
-import { Container } from "@/components/Container";
-
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with the PandoraHack team at the RFID Research Group.",
-};
-
-export default function ContactPage() {
-  return (
-    <Container className="py-16">
-      <p className="font-mono text-xs uppercase tracking-wider text-muted">Contact</p>
-      <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Get in touch</h1>
-      <p className="mt-3 max-w-xl text-muted">
-        For product questions, distributor inquiries, or press, reach out to
-        the PandoraHack team directly.
-      </p>
-
-      <div className="mt-10 rounded-(--radius-lg) border border-border bg-surface p-8 sm:max-w-md">
-        <p className="text-sm text-muted">Email</p>
-        <a
-          href="mailto:michelle@rfidresearchgroup.com"
-          className="mt-1 block text-xl font-semibold text-accent-violet hover:underline"
-        >
-          michelle@rfidresearchgroup.com
-        </a>
-      </div>
-    </Container>
-  );
-}
+import {email,enquire,series} from '@/lib/series';
+import {ArrowUpRight} from 'lucide-react';
+export const metadata={title:'Contact RFID Research Group',description:'Email Michelle at RRG for product availability, technical questions or distribution enquiries.',alternates:{canonical:'/contact'}};
+export default function Contact(){return <div className="wrap section"><p className="eyebrow">Contact RRG</p><h1>Talk to Michelle.</h1>
+<p className="desc">Choose a product or partnership enquiry to open a draft in your email app. You can edit it before sending.</p>
+<a className="mailto" href={'mailto:'+email}>{email} <ArrowUpRight size={18}/></a>
+<div className="enquiries">{series.map(p=><a key={p.slug} href={enquire(p.name,'I’d like more information about '+p.name+'.\n\nRegion: \nQuestion: ')}>{p.name}<ArrowUpRight/></a>)}
+<a href={enquire('Distribution partnership','I’m interested in distributing PandoraHack products.\n\nCompany: \nWebsite: \nRegion: ')}>Distribution partnerships <ArrowUpRight/></a></div></div>}

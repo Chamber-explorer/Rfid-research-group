@@ -1,44 +1,39 @@
-import { HeroDeviceRender } from "./HeroDeviceRender";
-
-export function Hero() {
-  return (
-    <section className="relative overflow-hidden border-b border-border-strong bg-industrial-grid pb-16 diagonal-cut-bottom">
-      <div className="h-2 tick-ruler" />
-      <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 pb-8 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-10">
-        <div className="flex flex-col items-start gap-6 lg:border-r lg:border-border lg:pr-10">
-          <span className="font-mono text-xs uppercase tracking-widest text-muted">
-            RFD—01 <span className="text-border">/</span> Visual design draft
-          </span>
-          <h1 className="max-w-xl text-6xl font-semibold leading-[0.98] tracking-tight sm:text-7xl lg:text-8xl">
-            Know
-            <br />
-            Your
-            <br />
-            <span className="text-accent-orange">Card.</span>
-          </h1>
-          <p className="max-w-md border-l-2 border-border-strong pl-4 text-lg text-muted">
-            RFID Detective reads a card and tells you, plainly, what it is —
-            genuine, aftermarket, UID-changeable, or unknown. It never
-            guesses.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#card-id"
-              className="border border-border-strong bg-foreground px-6 py-3 font-mono text-xs font-medium uppercase tracking-wider text-background transition-colors hover:bg-accent-orange hover:border-accent-orange"
-            >
-              Explore Features →
-            </a>
-            <a
-              href="#purchase"
-              className="border border-border-strong bg-transparent px-6 py-3 font-mono text-xs font-medium uppercase tracking-wider text-foreground transition-colors hover:border-accent-orange hover:text-accent-orange"
-            >
-              Buy Now
-            </a>
-          </div>
-        </div>
-
-        <HeroDeviceRender />
-      </div>
-    </section>
-  );
+import { Brand, Icon } from './Icons'
+export function Hero(){
+ return <>
+ <a className="skip" href="#card-id">Skip to card identification</a>
+ <header><div className="wrap bar">
+ <Brand/>
+ <button className="hamburger" aria-expanded="false" aria-controls="links" aria-label="Navigation menu"><Icon name="menu"/><Icon name="close"/></button>
+ <nav id="links" aria-label="Sections">
+ <a href="#card-id">Card ID</a><a href="#hardware">Hardware</a><a href="#editions">Editions</a><a href="#faq">FAQ</a>
+ </nav>
+ <a className="button compact" href="#purchase">Contact RRG <Icon name="out"/></a>
+ </div></header>
+ <section className="hero">
+ <div className="wrap stage">
+ <div className="intro">
+ <p className="eyebrow"><i/>RFID / NFC card identifier</p>
+ <h1>RFID<br/>Detective<span>.</span></h1>
+ <p className="deck">Identify genuine, aftermarket and UID-changeable cards on both HF and LF. If the reader can’t verify a card, it shows “Unknown.”</p>
+ <div className="actions"><a className="button" href="#editions">Compare editions <Icon name="arrow"/></a>
+ <button className="watch" data-film=""><span><Icon name="play"/></span>Watch video</button></div>
+ </div>
+ <div className="viewer">
+ <div className="dial" aria-hidden="true"><span/><span/><span/><span/></div>
+ <div className="shadow"/>
+ <div className="rotator" role="slider" aria-label="Rotate the illustrated reader" aria-valuemin={0} aria-valuemax={356} aria-valuenow={0} tabIndex={0}>
+ <canvas width="640" height="640" aria-hidden="true"/>
+ </div>
+ <div className="controls"><button className="turn" aria-label="Play rotation" aria-pressed="false"><Icon name="play"/><Icon name="pause"/></button>
+ <span>360° render</span><b/>Drag to rotate</div>
+ </div>
+ </div>
+ </section>
+ <div className="strip" id="frequencies"><div className="wrap metrics">
+ {[
+ ['radio','13.56 MHz','High frequency'],['wave','125 kHz','Low frequency'],['display','E-ink','Grayscale or four-color'],['bt','Bluetooth LE','Wireless updates']
+ ].map(([icon,title,caption])=><div key={title}><Icon name={icon}/><div><strong>{title}</strong><small>{caption}</small></div></div>)}
+ </div></div>
+ </>
 }

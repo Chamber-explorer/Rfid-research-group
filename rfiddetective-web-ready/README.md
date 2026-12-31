@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RFID Detective
 
-## Getting Started
+English one-page site for RFID Research Group. Built with Next.js, TypeScript and local assets. Tested with Node 24. No environment variables or external services are required.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run `npm ci` and `npm run dev` from this directory. For a production preview, run `npm run build` followed by `npm start` and open http://127.0.0.1:3000/. Use `npm run lint` to check the source.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publishing
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Keep package.json at the project root when uploading to GitHub. Use the Next.js preset on Vercel. Alternatively, serve the contents of the built out directory from the root of a static web server. Do not upload the source archive to the public web root. Check the production domain in src/app/layout.tsx, public/sitemap.xml and public/robots.txt if you change away from rfiddetective.com.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing
 
-## Learn More
+- src/components/Hero.tsx contains navigation, product title and rotation controls.
+- src/components/Product.tsx contains the interactive card classification examples, four video stills and the prototype video player.
+- src/components/Shop.tsx contains prices, FAQs and email enquiries. The buttons open the visitor’s mail app with Michelle’s address, the edition and fields for quantity and region. No online payments are taken.
+- public/viewer.js handles rotation, navigation, card examples and the media dialog. The viewer supports drag, touch, arrow keys, Home, End and Space. It respects reduced motion and data saving preferences.
+- public/media contains RRG artwork, the silent prototype video, four stills, the rendered viewer and local Geist fonts with the OFL license.
+- src/app/globals.css controls typography, layout and breakpoints.
 
-To learn more about Next.js, take a look at the following resources:
+## Optional 3D source
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The 360° sequence is an illustrative reconstruction based on visible prototype details. It is unsuitable for manufacturing or measurement. The on-screen card results are examples. Photographs come from the supplied video.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The pre-rendered assets are included. To regenerate them after editing the model, run these commands from this folder with Blender 4.3 and npm dependencies installed.
 
-## Deploy on Vercel
+    blender -b -t 4 -P design/model.py -- all
+    node design/pack.mjs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Blender script renders 90 PNGs into frames. The packing script uses sharp to make a front view and ten 3×3 WebP sheets. The website needs only those packed images. No Blender installation is needed to host or view the site.
